@@ -1,0 +1,236 @@
+/*
+Theme Name: Decision Habits
+Theme URI: https://example.com/
+Author: Lasitha Ants
+Description: Custom theme implementing the "Ryan Cole" layout (hero, services, overlapping images).
+Version: 1.0
+License: GNU General Public License v2 or later
+Text Domain: Decision Habits
+*/
+
+/* The main styles are in assets/css/main.css and are enqueued via functions.php */
+
+/*
+Theme Name: Para Professional
+Author: Your Name
+Description: High-end minimalist business coach theme with Para-branding.
+Version: 1.0
+Text Domain: para
+*/
+
+/* --- High-Quality Responsive Utilities --- */
+:root {
+    --para-cream: #F5F2ED;
+    --para-bronze: #B18B67;
+    --para-espresso: #1C1613;
+    --container-width: 1200px;
+}
+
+body {
+    background-color: var(--para-cream);
+    color: var(--para-espresso);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    font-family: 'Jost', sans-serif;
+}
+
+.para-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 4%;
+    max-width: var(--container-width);
+    width: 100%;
+}
+
+/* 4-Column Responsive Grid */
+.para-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+@media (max-width: 1024px) {
+    .para-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .para-grid { grid-template-columns: 1fr; }
+}
+/* Navigation Container */
+.para-site-header {
+    padding: 25px 0;
+    position: absolute; /* Keeps it over the hero background */
+    width: 100%;
+    z-index: 1000;
+}
+
+.nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo Styling */
+.logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #1C1613;
+    text-decoration: none;
+}
+
+/* Menu Styling */
+.para-menu {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.para-menu li a {
+    text-decoration: none;
+    color: #1C1613;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.para-menu li a:hover {
+    color: #B18B67; /* The Para Bronze accent */
+}
+
+/* Responsive (Mobile) Navigation */
+@media (max-width: 992px) {
+    .para-menu {
+        display: none; /* Hidden by default on mobile */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #F5F2ED;
+        flex-direction: column;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    .para-menu.is-active {
+        display: flex;
+    }
+
+    .para-menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .para-menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        background: #1C1613;
+        margin: 5px 0;
+    }
+}
+/* Hero Section Container */
+.para-hero {
+    background-color: #1C1613; /* Dark background as per design */
+    color: #ffffff;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px; /* Space for the transparent header */
+}
+
+.hero-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* Typography */
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6rem); /* Responsive fluid sizing */
+    line-height: 1.05;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+.italic-serif {
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Buttons */
+.para-btn-primary {
+    background-color: #B18B67;
+    color: #ffffff;
+    padding: 18px 45px;
+    text-decoration: none;
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.para-btn-primary:hover {
+    background-color: #967354;
+    transform: translateY(-3px);
+}
+
+/* Image Wrapper & Responsiveness */
+.hero-image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.hero-portrait {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Scroll Down Indicator */
+.scroll-down {
+    position: absolute;
+    bottom: 20%;
+    right: -20px;
+    transform: rotate(90deg);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+/* --- Mobile Breakpoints --- */
+@media (max-width: 992px) {
+    .hero-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hero-image-wrapper {
+        justify-content: center;
+        order: -1; /* Image moves above text on mobile */
+    }
+
+    .scroll-down {
+        display: none;
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "version": 2,
+    "settings": {
+        "appearanceTools": true,
+        "color": {
+            "palette": [
+                { "slug": "para-base", "color": "#F5F2ED", "name": "Para Cream" },
+                { "slug": "para-primary", "color": "#B18B67", "name": "Para Bronze" },
+                { "slug": "para-contrast", "color": "#1C1613", "name": "Para Espresso" }
+            ]
+        },
+        "typography": {
+            "fontFamilies": [
+                {
+                    "fontFamily": "'Italiana', serif",
+                    "slug": "para-heading",
+                    "name": "Italiana"
+                },
+                {
+                    "fontFamily": "'Jost', sans-serif",
+                    "slug": "para-body",
+                    "name": "Para Sans"
+                }
+            ]
+        }
+    }
+}
